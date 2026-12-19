@@ -1,10 +1,11 @@
-import { View, Image, StyleSheet } from "react-native";
+import { View, Image, Pressable, StyleSheet } from "react-native";
+import * as Linking from "expo-linking";
 import Text from "./Text";
 import theme from "../theme";
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: theme.colors.white || "#ffffff",
+    backgroundColor: theme.colors?.white || "#ffffff",
     padding: 15,
   },
   topRow: {
@@ -23,7 +24,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   languageBadge: {
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors?.primary || "#0366d6",
     color: "#ffffff",
     paddingVertical: 4,
     paddingHorizontal: 8,
@@ -40,6 +41,17 @@ const styles = StyleSheet.create({
   statItem: {
     alignItems: "center",
     gap: 3,
+  },
+  githubButton: {
+    backgroundColor: theme.colors?.primary || "#0366d6",
+    borderRadius: 4,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    alignItems: "center",
+    marginTop: 14,
+  },
+  githubButtonText: {
+    color: "#ffffff",
   },
 });
 
@@ -91,11 +103,24 @@ const RepositoryStats = ({ item }) => {
   );
 };
 
-const RepositoryItem = ({ item }) => {
+const RepositoryItem = ({ item, showGitHubButton = false }) => {
+  const handleOpenGitHub = () => {
+    if (item?.url) {
+      Linking.openURL(item.url);
+    }
+  };
+
   return (
-    <View style={styles.container}>
+    <View testID="repositoryItem" style={styles.container}>
       <RepositoryHeader item={item} />
       <RepositoryStats item={item} />
+      {showGitHubButton && item?.url ? (
+        <Pressable style={styles.githubButton} onPress={handleOpenGitHub}>
+          <Text style={styles.githubButtonText} fontWeight="bold">
+            Open in GitHub
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 };

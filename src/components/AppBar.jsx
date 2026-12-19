@@ -54,6 +54,16 @@ const AppBar = () => {
         <Link to="/">
           <Text style={styles.tabText}>Repositories</Text>
         </Link>
+        {isSignedIn && (
+          <Link to="/create-review">
+            <Text style={styles.tabText}>Create a review</Text>
+          </Link>
+        )}
+        {isSignedIn && (
+          <Link to="/my-reviews">
+            <Text style={styles.tabText}>My reviews</Text>
+          </Link>
+        )}
         {isSignedIn ? (
           <Pressable onPress={handleSignOut} style={styles.signOutButton}>
             <Text style={styles.tabText}>Sign out</Text>
@@ -62,6 +72,11 @@ const AppBar = () => {
         ) : (
           <Link to="/signin">
             <Text style={styles.tabText}>Sign in</Text>
+          </Link>
+        )}
+        {!isSignedIn && (
+          <Link to="/signup">
+            <Text style={styles.tabText}>Sign up</Text>
           </Link>
         )}
       </ScrollView>

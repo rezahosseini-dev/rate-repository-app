@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const SignInForm = ({ onSubmit }) => {
+export const SignInContainer = ({ onSubmit }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [touched, setTouched] = useState({
@@ -109,6 +109,7 @@ const SignInForm = ({ onSubmit }) => {
     <View style={styles.container}>
       <View>
         <TextInput
+          testID="usernameField"
           style={[styles.input, showUsernameError && styles.inputError]}
           placeholder="Username"
           value={username}
@@ -123,6 +124,7 @@ const SignInForm = ({ onSubmit }) => {
 
       <View>
         <TextInput
+          testID="passwordField"
           style={[styles.input, showPasswordError && styles.inputError]}
           placeholder="Password"
           value={password}
@@ -135,7 +137,11 @@ const SignInForm = ({ onSubmit }) => {
         )}
       </View>
 
-      <Pressable style={styles.button} onPress={handleSubmit}>
+      <Pressable
+        testID="submitButton"
+        style={styles.button}
+        onPress={handleSubmit}
+      >
         <Text style={styles.buttonText}>Sign in</Text>
       </Pressable>
     </View>
@@ -159,7 +165,7 @@ const SignIn = () => {
     }
   };
 
-  return <SignInForm onSubmit={onSubmit} />;
+  return <SignInContainer onSubmit={onSubmit} />;
 };
 
 export default SignIn;
