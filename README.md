@@ -4,7 +4,7 @@ A mobile application for rating GitHub repositories. Users can browse GitHub-sty
 
 ![EAS Update QR Code](./assets/qr-code.jpg)
 
-> **Note (Android):** If scanning the QR code does not work, open this URL directly in **Expo Go**:
+> **Note :** If scanning the QR code does not work, open this URL directly in **Expo Go**:
 
 ```text
 exp://u.expo.dev/73f8b1de-b401-413c-be35-97cee7dd6d61/group/bad15435-6599-477b-9f18-35bf90d9ae87
